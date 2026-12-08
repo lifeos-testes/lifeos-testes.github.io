@@ -94,3 +94,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(go,800)}); else setTimeout(go,800);
 })();
+/* Jornadas de exemplo (curso macro com aulas dentro) */
+(function(){
+  function go(){
+    var L=window.__LOS; if(!L||!L.get){return setTimeout(go,400);}
+    try{ if(localStorage.getItem('lifeos-demo-j')) return; if(!localStorage.getItem('lifeos-demo-v2')) return setTimeout(go,600); }catch(e){return;}
+    if((L.get().courses||[]).some(function(c){return c.id==='demo-j1';})){try{localStorage.setItem('lifeos-demo-j','1')}catch(e){} return;}
+    var T=L.today();
+    function d(n){var x=new Date(T+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10);}
+    function mk(id,name,inst,po,pairs,nd){var ls=[],tm=0,g;pairs.forEach(function(p,i){if(typeof p==='string'){g=p;return;}var dn=i<=nd;ls.push({id:id+'-l'+i,title:p[0],min:p[1],done:dn,doneDate:dn?d(-(nd-i)-1):undefined,group:g});tm+=p[1];});
+      var done=ls.filter(function(z){return z.done}).length;
+      L.upsert('courses',{id:id,name:name,institution:inst,area:'ia',schedule:[],optional:false,source:'manual',status:done?'em_andamento':'planejado',startDate:done?d(-12):undefined,plOrder:po,lessons:ls,totalHours:Math.round(tm/60*100)/100,notes:''},name);}
+    mk('demo-j1','Fluência em IA (curso macro com certificado)','Plataforma Demo',3,['Módulo 1 — Fundamentos',['Aula 01 · O que é IA',40],['Aula 02 · Como a IA aprende',45],['Aula 03 · Boas perguntas (prompts)',50],['Aula 04 · Limites e erros da IA',35],['Aula 05 · IA no trabalho',45],'Módulo 2 — Prática',['Aula 06 · Escrever com IA',50],['Aula 07 · Analisar dados',55],['Aula 08 · Planilhas e relatórios',60],['Aula 09 · Pesquisa e resumo',40],['Aula 10 · Automatizar tarefas',55],'Módulo 3 — Responsabilidade',['Aula 11 · Ética e vieses',45],['Aula 12 · Privacidade e segurança',40],['Aula 13 · Decidir com IA',45],['Aula 14 · Projeto final',90],['Aula 15 · Prova e certificado',60]],5);
+    mk('demo-j2','Certificação de Líder em Transformação com IA (modelo)','Microsoft Learn',4,['Roteiro 1 — Valor comercial da IA generativa',['Fundamentos da IA generativa para líderes',34],['Soluções eficazes de IA generativa',28],'Roteiro 2 — Aumentar o valor comercial',['Soluções de copiloto',38],['Ferramentas de fundição de IA',30],'Roteiro 3 — Transformar sua empresa com IA',['Ferramentas e recursos de IA',42],['Criar valor de negócios com IA',31],['Princípios de IA responsável',58],['Escalar a IA na organização',23]],1);
+    try{localStorage.setItem('lifeos-demo-j','1')}catch(e){}
+  }
+  go();
+})();
